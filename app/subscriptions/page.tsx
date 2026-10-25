@@ -8,11 +8,11 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Curated Subscriptions — ME byReign',
   description:
-    'Explore our bimonthly botanical subscriptions. Customize your body butter and artisanal soap selections with automatic member savings. Skip, pause, or cancel anytime.',
+    'Explore our quarterly botanical subscriptions. Customize your body butter and artisanal soap selections with automatic member savings. Skip, pause, or cancel anytime.',
   openGraph: {
     title: 'Curated Subscriptions — ME byReign',
     description:
-      'Explore our bimonthly botanical subscriptions. Customize your body butter and artisanal soap selections.',
+      'Explore our quarterly botanical subscriptions. Customize your body butter and artisanal soap selections.',
     url: '/subscriptions',
     type: 'website',
   },
@@ -39,7 +39,7 @@ export default async function SubscriptionsPage() {
       <HeroSection
         title="Subscriptions"
         eyebrow="Ritual Memberships"
-        description="Bimonthly botanical rituals crafted for effortless self-care. Choose your preferred scents, enjoy exclusive savings, and experience fresh small-batch skincare delivered straight to your door."
+        description="Quarterly botanical rituals crafted for effortless self-care. Choose your preferred scents, enjoy exclusive savings, and experience fresh small-batch skincare delivered straight to your door."
       />
 
       {/* Subscription Catalog Grid */}
@@ -76,10 +76,10 @@ export default async function SubscriptionsPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-10 border-y border-gray-100 text-center">
           <div>
             <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-black mb-2" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-              Bimonthly Delivery
+              Quarterly Delivery
             </h3>
             <p className="text-xs text-gray-500 font-light leading-relaxed">
-              Freshly handcrafted batches delivered every 2 months.
+              Freshly handcrafted batches delivered every 3 months.
             </p>
           </div>
           <div>

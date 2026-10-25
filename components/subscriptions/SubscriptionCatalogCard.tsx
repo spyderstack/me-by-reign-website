@@ -15,7 +15,7 @@ export function SubscriptionCatalogCard({ product, index }: SubscriptionCatalogC
   // Extract selling plan details if available
   const sellingPlanAllocations = product.variants?.[0]?.sellingPlanAllocations || []
   const firstPlan = sellingPlanAllocations[0]
-  const planName = firstPlan?.sellingPlan?.name || 'Deliver every 2 months'
+  const planName = firstPlan?.sellingPlan?.name || 'Deliver every 3 months'
   const displayPrice = firstPlan?.price || product.price
   const comparePrice = firstPlan?.compareAtPrice || product.compareAtPrice
 
