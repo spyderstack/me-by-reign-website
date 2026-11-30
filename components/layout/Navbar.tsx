@@ -8,12 +8,14 @@ import Image from 'next/image'
 import { SearchModal, SearchResult } from '@/components/search/SearchModal'
 import { useCart } from '@/components/providers/CartProvider'
 
-const navLinks = [
+const navLinks: { label: string; href: string; desktopClass?: string }[] = [
   { label: 'Catalog', href: '/catalog' },
   { label: 'Subscriptions', href: '/subscriptions' },
   { label: 'Our Story', href: '/our-story' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
+  // Only fits in the desktop bar from 1280px; always in the mobile menu and footer
+  { label: 'VIP Club', href: '/vip', desktopClass: 'hidden xl:inline' },
 ]
 
 export function Navbar({ searchData }: { searchData: SearchResult[] }) {
@@ -93,7 +95,7 @@ export function Navbar({ searchData }: { searchData: SearchResult[] }) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm tracking-[0.15em] uppercase transition-colors duration-200 hover:text-[#C5A059]"
+                  className={`text-sm tracking-[0.15em] uppercase transition-colors duration-200 hover:text-[#C5A059] ${link.desktopClass ?? ''}`}
                   style={{ fontFamily: "'Montserrat', sans-serif" }}
                   id={`nav-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                 >

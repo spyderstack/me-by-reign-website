@@ -17,6 +17,7 @@ const discoverLinks = [
 const infoLinks = [
   { label: 'About Us', href: '/our-story' },
   { label: 'Newsletter', href: '/subscribe' },
+  { label: 'VIP Club', href: '/vip' },
   { label: 'Contact', href: '/contact' },
 ]
 

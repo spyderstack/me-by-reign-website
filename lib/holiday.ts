@@ -8,21 +8,8 @@
 // After the holidays, set `enabled: false`. The original hero comes back,
 // and /catalog/holiday redirects to /catalog so old links still work.
 
-/** Hero designs. Preview them with the switcher in the corner of `npm run dev`. */
-export const HOLIDAY_DESIGNS = [
-  { id: 'noir', name: 'Noir Glow', blurb: 'Black with a red glow, staggered product grid' },
-  { id: 'peppermint', name: 'Peppermint', blurb: 'Crimson, centered, tilted gift-tag cards' },
-  { id: 'spotlight', name: 'Spotlight', blurb: 'Full-bleed gift box photo, like the original hero' },
-  { id: 'evergreen', name: 'Evergreen', blurb: 'Green and gold, rotating product showcase' },
-] as const
-
-export type HolidayDesign = (typeof HOLIDAY_DESIGNS)[number]['id']
-
 export const holidayConfig = {
   enabled: true,
-
-  /** The design the live site shows */
-  design: 'noir' as HolidayDesign,
 
   /** Where the "Shop" button sends people */
   shopHref: '/catalog/holiday',
@@ -38,7 +25,8 @@ export const holidayConfig = {
 
   /**
    * Shopify product handles, in display order.
-   * The FIRST FOUR are shown in the home page hero, so keep their photos distinct.
+   * The FIRST one's photo fills the home page hero; the next three appear as thumbnails
+   * beside it, so keep those four photos distinct.
    */
   productHandles: [
     'the-holiday-box',
