@@ -333,6 +333,22 @@ export async function getProductByHandle(handle: string): Promise<NormalizedProd
   return data.product ? normalizeProduct(data.product) : null
 }
 
+/**
+ * Fetches several products by handle, preserving the given order.
+ * Handles that no longer exist (renamed/deleted in Shopify) are skipped.
+ */
+export async function getProductsByHandles(handles: readonly string[]): Promise<NormalizedProduct[]> {
+  const results = await Promise.all(
+    handles.map((handle) =>
+      getProductByHandle(handle).catch((error) => {
+        console.error(`[Shopify] Error fetching product "${handle}":`, error)
+        return null
+      })
+    )
+  )
+  return results.filter((p): p is NormalizedProduct => p !== null)
+}
+
 export async function getProductRecommendations(productId: string): Promise<NormalizedProduct[]> {
   const data = await shopifyFetch<{ productRecommendations: ShopifyProduct[] }>({
     query: GET_PRODUCT_RECOMMENDATIONS_QUERY,

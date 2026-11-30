@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react'
 import { SortKey } from '@/lib/shopify/types'
 import { CATALOG_CATEGORIES } from '@/lib/categories'
+import { holidayConfig } from '@/lib/holiday'
 
 const SORT_OPTIONS: { label: string; value: SortKey }[] = [
   { label: 'Featured',    value: 'MANUAL'       },
@@ -120,6 +121,23 @@ export function FilterBar({
             >
               All
             </Link>
+
+            {holidayConfig.enabled && (
+              <Link
+                href={holidayConfig.shopHref}
+                scroll={false}
+                className={`h-9 flex items-center justify-center gap-2 px-5 text-[10px] uppercase tracking-[0.25em] font-bold border transition-all duration-200 flex-shrink-0 leading-none ${
+                  activeCategorySlug === holidayConfig.slug
+                    ? 'bg-black text-white border-black shadow-xs'
+                    : 'bg-white text-[#C5A059] border-[#C5A059]/60 hover:bg-[#C5A059] hover:text-white hover:border-[#C5A059]'
+                }`}
+                style={{ fontFamily: "'Montserrat', sans-serif" }}
+                id="filter-category-holiday"
+              >
+                <span aria-hidden>✦</span>
+                {holidayConfig.label}
+              </Link>
+            )}
 
             {CATALOG_CATEGORIES.map((cat) => {
               const isSelected =
