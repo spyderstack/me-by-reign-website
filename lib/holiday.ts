@@ -9,7 +9,7 @@
 // and /catalog/holiday redirects to /catalog so old links still work.
 
 export const holidayConfig = {
-  enabled: true,
+  enabled: false,
 
   /** Where the "Shop" button sends people */
   shopHref: '/catalog/holiday',
