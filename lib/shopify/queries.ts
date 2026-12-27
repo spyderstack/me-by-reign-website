@@ -14,6 +14,7 @@ export const PRODUCT_FRAGMENT = `
     productType
     tags
     requiresSellingPlan
+    isGiftCard
     availableForSale
     featuredImage {
       url

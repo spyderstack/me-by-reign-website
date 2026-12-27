@@ -73,6 +73,7 @@ export interface ShopifyProduct {
   productType: string
   tags: string[]
   requiresSellingPlan?: boolean
+  isGiftCard?: boolean
   availableForSale: boolean
   featuredImage: ShopifyImage | null
   images: { nodes: ShopifyImage[] }
@@ -285,6 +286,7 @@ export interface NormalizedProduct {
   }
   requiresSellingPlan?: boolean
   isSubscriptionOnly?: boolean
+  isGiftCard?: boolean
   tags?: string[]
   productType?: string
   sellingPlanGroups?: ShopifySellingPlanGroup[]

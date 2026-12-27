@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useState, useMemo, useEffect } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
-import { ArrowLeft, Check, Plus, Minus, Star, ShareNetwork, CaretRight, ChatTeardropText, Sparkle } from '@phosphor-icons/react'
+import { ArrowLeft, Check, Plus, Minus, Star, ShareNetwork, CaretRight, ChatTeardropText, EnvelopeSimple, Sparkle } from '@phosphor-icons/react'
 import { getProductByHandle as getMockDetail } from '@/lib/products-data'
 import { NormalizedProduct } from '@/lib/shopify/types'
 import { useCart } from '@/components/providers/CartProvider'
@@ -304,7 +304,7 @@ export default function ProductDetailClient({
                     <div key={option.name}>
                       <div className="flex justify-between items-center mb-3">
                         <p className="text-[10px] uppercase tracking-[0.25em] text-gray-500 font-bold">
-                          Select {option.name}
+                          {product.isGiftCard ? 'Choose an amount' : `Select ${option.name}`}
                         </p>
                         <span className="text-[10px] text-gray-400 font-medium">
                           {selectedOptions[option.name]}
@@ -327,6 +327,17 @@ export default function ProductDetailClient({
                     </div>
                   ))}
               </div>
+
+              {/* Gift cards: make clear nothing is mailed */}
+              {product.isGiftCard && (
+                <div className="mb-8 flex items-start gap-3 p-4 bg-[#faf7f2] border border-[#C5A059]/40">
+                  <EnvelopeSimple size={20} weight="regular" className="text-[#8c6b2d] flex-shrink-0 mt-0.5" />
+                  <p className="text-xs leading-relaxed text-gray-700" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+                    <span className="font-semibold text-black">Sent by email, not by mail.</span>{' '}
+                    We&apos;ll email you a code after checkout. Use it yourself or forward it as a gift.
+                  </p>
+                </div>
+              )}
 
               {/* Purchase Options (One-Time vs Subscribe & Save) */}
               {sellingPlans.length > 0 && (
@@ -500,7 +511,7 @@ export default function ProductDetailClient({
                 <div className="flex flex-wrap gap-8 border-b border-gray-100 mb-8 overflow-x-auto no-scrollbar">
                   {[
                     { id: 'info', label: 'Product Info' },
-                    { id: 'shipping', label: 'Shipping & Returns' }
+                    { id: 'shipping', label: product.isGiftCard ? 'Delivery' : 'Shipping & Returns' }
                   ].map((tab) => (
                     <button
                       key={tab.id}
@@ -561,9 +572,11 @@ export default function ProductDetailClient({
                         className="flex flex-col items-center justify-center py-10 text-center"
                       >
                         <ChatTeardropText size={40} weight="thin" className="text-[#C5A059] mb-4" />
-                        <h3 className="text-lg mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Questions about shipping?</h3>
+                        <h3 className="text-lg mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>{product.isGiftCard ? 'Delivered by email' : 'Questions about shipping?'}</h3>
                         <p className="text-gray-500 text-sm mb-6 max-w-sm">
-                          Our team is here to assist with any delivery or return inquiries.
+                          {product.isGiftCard
+                            ? 'Your gift card code goes to the email address you enter at checkout. If it doesn\'t show up, check your spam folder or contact us.'
+                            : 'Our team is here to assist with any delivery or return inquiries.'}
                         </p>
                         <Link
                           href="/contact"
@@ -620,7 +633,7 @@ export default function ProductDetailClient({
                     {rel.name}
                   </h3>
                   <p className="text-black text-sm font-medium" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-                    {rel.price}
+                    {rel.isGiftCard ? `From ${rel.price}` : rel.price}
                   </p>
                 </Link>
               ))}

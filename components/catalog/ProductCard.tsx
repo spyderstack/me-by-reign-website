@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { Bag, Check } from '@phosphor-icons/react'
+import { Bag, Check, Gift } from '@phosphor-icons/react'
 import { NormalizedProduct } from '@/lib/shopify/types'
 import { useCart } from '@/components/providers/CartProvider'
 
@@ -68,8 +68,18 @@ export function ProductCard({ product, index, isInView }: ProductCardProps) {
           {/* Gradient on hover */}
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t from-black/50 to-transparent" />
 
+          {/* Gift cards need an amount first, so this goes to the product page */}
+          {product.available && product.isGiftCard && (
+            <span
+              className="absolute bottom-0 left-0 right-0 flex items-center justify-center gap-2 py-4 text-[10px] uppercase tracking-[0.3em] font-bold translate-y-full group-hover:translate-y-0 transition-all duration-300 z-20 bg-black text-white hover:bg-[#C5A059]"
+              style={{ fontFamily: "'Montserrat', sans-serif" }}
+            >
+              <Gift size={16} weight="regular" /> Choose Amount
+            </span>
+          )}
+
           {/* Quick Add — slides up on hover */}
-          {product.available && (
+          {product.available && !product.isGiftCard && (
             <button
               className={`absolute bottom-0 left-0 right-0 flex items-center justify-center gap-2 py-4 text-[10px] uppercase tracking-[0.3em] font-bold translate-y-full group-hover:translate-y-0 transition-all duration-300 z-20 ${
                 added
@@ -112,7 +122,7 @@ export function ProductCard({ product, index, isInView }: ProductCardProps) {
           className="text-gray-900 font-semibold text-sm"
           style={{ fontFamily: "'Montserrat', sans-serif" }}
         >
-          {product.price}
+          {product.isGiftCard ? `From ${product.price}` : product.price}
         </span>
         {product.isOnSale && (
           <span

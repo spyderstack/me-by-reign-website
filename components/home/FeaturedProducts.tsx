@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { motion, useInView } from 'motion/react'
-import { ArrowRight, Bag, Check } from '@phosphor-icons/react'
+import { ArrowRight, Bag, Check, Gift } from '@phosphor-icons/react'
 import { NormalizedProduct } from '@/lib/shopify/types'
 import { useCart } from '@/components/providers/CartProvider'
 
@@ -95,8 +95,17 @@ export function FeaturedProducts({ initialProducts }: FeaturedProductsProps) {
                 {/* Gradient overlay on hover */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
 
-                {/* Add to Cart overlay */}
-                {product.available ? (
+                {/* Add to Cart overlay (gift cards need an amount first) */}
+                {product.available && product.isGiftCard ? (
+                  <Link
+                    href={`/products/${product.handle}`}
+                    className="absolute bottom-0 left-0 right-0 flex items-center justify-center gap-2 py-4 text-xs uppercase tracking-widest font-semibold translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-10 bg-black text-white hover:bg-[#C5A059]"
+                    style={{ fontFamily: "'Montserrat', sans-serif" }}
+                    aria-label={`Choose an amount for ${product.name}`}
+                  >
+                    <Gift size={16} weight="regular" /> Choose Amount
+                  </Link>
+                ) : product.available ? (
                   <button
                     onClick={() => handleAddToCart(product)}
                     className={`absolute bottom-0 left-0 right-0 flex items-center justify-center gap-2 py-4 text-xs uppercase tracking-widest font-semibold translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-10 ${
@@ -140,7 +149,7 @@ export function FeaturedProducts({ initialProducts }: FeaturedProductsProps) {
                 className="text-gray-900 font-medium text-sm"
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
-                {product.price}
+                {product.isGiftCard ? `From ${product.price}` : product.price}
               </p>
             </motion.div>
           ))}

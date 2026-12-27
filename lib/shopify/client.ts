@@ -95,8 +95,12 @@ const formatPrice = (amount: string, currencyCode: string) =>
 export function normalizeProduct(product: ShopifyProduct): NormalizedProduct {
   const { id, handle, title, description, descriptionHtml, productType, tags, availableForSale, featuredImage, images, media, variants, options, metafields, seo } = product
 
+  const isGiftCard = product.isGiftCard ?? false
   const defaultVariant = variants.nodes[0]
-  const price = defaultVariant?.price || product.priceRange.minVariantPrice
+  // Gift cards show "From <lowest amount>", whatever order the amounts are in
+  const price = isGiftCard
+    ? product.priceRange.minVariantPrice
+    : defaultVariant?.price || product.priceRange.minVariantPrice
   const compareAtPrice = defaultVariant?.compareAtPrice
 
   // Extract review metafields
@@ -116,7 +120,7 @@ export function normalizeProduct(product: ShopifyProduct): NormalizedProduct {
     id,
     handle,
     name: title,
-    category: productType,
+    category: productType || (isGiftCard ? 'Gift Card' : ''),
     tag: tags[0] || '',
     price: formatPrice(price.amount, price.currencyCode),
     compareAtPrice: compareAtPrice
@@ -170,6 +174,7 @@ export function normalizeProduct(product: ShopifyProduct): NormalizedProduct {
       count: countMeta ? parseInt(countMeta.value) : 0
     },
     requiresSellingPlan: product.requiresSellingPlan ?? false,
+    isGiftCard,
     tags: product.tags || [],
     productType: product.productType || '',
     isSubscriptionOnly: Boolean(
@@ -347,6 +352,20 @@ export async function getProductsByHandles(handles: readonly string[]): Promise<
     )
   )
   return results.filter((p): p is NormalizedProduct => p !== null)
+}
+
+/**
+ * The store's gift card, or null if there isn't one published.
+ * Found by Shopify's gift card flag, so no handle needs to be kept in sync.
+ */
+export async function getGiftCardProduct(): Promise<NormalizedProduct | null> {
+  try {
+    const { products } = await getAllProducts({ first: 100 })
+    return products.find((p) => p.isGiftCard) ?? null
+  } catch (error) {
+    console.error('[Shopify] Error fetching gift card:', error)
+    return null
+  }
 }
 
 export async function getProductRecommendations(productId: string): Promise<NormalizedProduct[]> {

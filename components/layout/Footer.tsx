@@ -26,9 +26,15 @@ interface FooterProps {
     privacyPolicy?: { url: string; title: string }
     termsOfService?: { url: string; title: string }
   }
+  /** Set once a gift card is published in Shopify; the link is hidden until then */
+  giftCardHref?: string
 }
 
-export function Footer({ policies }: FooterProps) {
+export function Footer({ policies, giftCardHref }: FooterProps) {
+  const discover = giftCardHref
+    ? [...discoverLinks, { label: 'Gift Cards', href: giftCardHref }]
+    : discoverLinks
+
   return (
     <footer className="bg-[#111] py-24 text-white">
       {/* Gold gradient rule */}
@@ -140,7 +146,7 @@ export function Footer({ policies }: FooterProps) {
               Discover
             </h3>
             <ul className="space-y-4">
-              {discoverLinks.map((link) => (
+              {discover.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}

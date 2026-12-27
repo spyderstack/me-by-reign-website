@@ -79,7 +79,7 @@ export const metadata: Metadata = {
 }
 
 import { CartProvider } from '@/components/providers/CartProvider'
-import { getAllProducts, getAllArticles, getShopSettings } from '@/lib/shopify/client'
+import { getAllProducts, getAllArticles, getGiftCardProduct, getShopSettings } from '@/lib/shopify/client'
 import { SearchResult } from '@/components/search/SearchModal'
 
 export default async function RootLayout({
@@ -89,15 +89,20 @@ export default async function RootLayout({
 }) {
   // Fetch real data for global search and footer policies
   // Using Promise.all so they run concurrently
-  const [{ products }, { articles }, shop] = await Promise.all([
+  const [{ products }, { articles }, shop, giftCard] = await Promise.all([
     getAllProducts({ first: 25 }),
     getAllArticles({ first: 25 }),
-    getShopSettings()
+    getShopSettings(),
+    getGiftCardProduct(),
   ])
+
+  // Search only loads the first 25 products, so make sure the gift card is one of them
+  const searchProducts =
+    giftCard && !products.some((p) => p.id === giftCard.id) ? [...products, giftCard] : products
 
   // Map to unified search results format
   const searchData: SearchResult[] = [
-    ...products.map((p) => ({
+    ...searchProducts.map((p) => ({
       type: 'product' as const,
       title: p.name,
       description: p.description || '',
@@ -131,7 +136,10 @@ export default async function RootLayout({
           <ScrollProgressBar />
           <Navbar searchData={searchData} />
           {children}
-          <Footer policies={policies} />
+          <Footer
+            policies={policies}
+            giftCardHref={giftCard ? `/products/${giftCard.handle}` : undefined}
+          />
         </CartProvider>
       </body>
     </html>
